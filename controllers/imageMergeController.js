@@ -1,4 +1,5 @@
 const fs = require('fs');
+const { randomUUID } = require('crypto');
 const sharp = require('sharp');
 const moment = require('moment');
 
@@ -46,8 +47,8 @@ const mergeImagesController = async (req, res, next) => {
             fs.mkdirSync('./public/merged');
         }
 
-        // 합치려는 이미지의 이름 설정
-        const fileName = Date.now() + '.png';
+        // 합치려는 이미지의 이름 설정 (주소를 추측할 수 없도록 UUID 사용)
+        const fileName = randomUUID() + '.png';
         const outputPath = './public/merged/' + fileName;
 
         // 이미지 합치기
